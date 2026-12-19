@@ -913,6 +913,60 @@ CHATTER2[4].push('Hej goralky!','Halu na příště zarezervuju. Fakt.');
 CHATTER2[5].push('Jsem pro hospodský model sportu.','V továrně zase blázinec.');
 CHATTER2[6].push('Čistě akademicky vzato…','Princezny nechtějí starou Ostravu?');
 CHATTER2[7].push('Makal jsem do sedmi.','Tatínkuju, ale dneska ne.');
+// ---------- v10: skutečné historky od Byrťáka ----------
+// 0 Kiri, 1 Filip K, 2 Spacák, 3 Byrťák, 4 Folcek, 5 Filip H, 6 Kouban, 7 Nexa
+STORIES.push(
+ {id:'h-sklep', o:5, t:'Sklep na jižní Moravě',
+  beats:[[5,'Pamatujete ten sklep na jižní Moravě?'],[0,'Nepamatuju. To je právě ten problém.'],[5,'Sklepník říkal, že dáme jen pár vzorků. Bylo jich {14}.'],[2,'A pak?']],
+  pointa:[5,'Ráno jsme ve skupině jednomyslně odhlasovali, že už nikdy nebudeme pít. Platilo to do středy.'],
+  fact:'Na sklepě na jižní Moravě dali {14} „vzorků“. Ráno odhlasovali, že už nikdy nebudou pít. Platilo to do středy.',
+  part:'Vzpomínalo se na nějaký sklep.', ra:'Já si pamatuju jen Frankovku.', rb:'Vzorků bylo víc. Já počítal.'},
+ {id:'h-sklep2', o:4, t:'Ráno po sklepě',
+  beats:[[4,'Ráno po tom sklepě jsem chtěl jít běhat.'],[6,'Ty? Běhat?'],[4,'Obul jsem si boty, sedl si na schody a usnul.'],[1,'Jak dlouho?']],
+  pointa:[4,'{2} hodiny. Soused myslel, že jsem socha. Dal mi do ruky deštník.'],
+  fact:'Folcek chtěl ráno po sklepě běhat. Usnul obutý na schodech na {2} hodiny a soused mu dal do ruky deštník.',
+  part:'Někdo po sklepě chtěl sportovat.'},
+ {id:'h-skolka', o:7, t:'Točna a školka',
+  beats:[[7,'Vzpomínáte, jak jsme v létě seděli na Točně?'],[3,'Do zavíračky.'],[7,'Ráno se zjistilo, že nikdo z nás není schopný odvézt děti do školky.'],[2,'A kdo je odvezl?']],
+  pointa:[7,'Moje tchyně. Všechny. Jezdila třikrát. Od té doby ví, co znamená slovo terapie.'],
+  fact:'Po letní středě na Točně nebyl nikdo schopný odvézt děti do školky. Nexova tchyně jezdila třikrát a od té doby ví, co je terapie.',
+  part:'Vzpomínalo se na léto na Točně.'},
+ {id:'h-termin', o:1, t:'Změna termínu',
+  beats:[[1,'Navrhuji změnu termínu. Ve čtvrtek ráno jsme všichni na nic.'],[0,'Tak to dáme ve čtvrtek.'],[5,'Ve čtvrtek ne. Pak je pátek a pilo by se dva dny po sobě.'],[1,'Dávám hlasovat.']],
+  pointa:[1,'Osm pro středu, nikdo proti. Návrh na změnu termínu se projedná příští středu. V hospodě.'],
+  fact:'Řešila se změna termínu, protože ve čtvrtek ráno jsou všichni na nic. Čtvrtek ne, to by se pilo dva dny po sobě. Hlasování 8 : 0, středa zůstává.',
+  part:'Řešilo se, jestli nepřesunout středu.', ra:'Konečně demokracie, co funguje.', rb:'Hlasování bylo zmanipulované. Pivem.'},
+ {id:'h-koroze-tata', o:0, t:'Korozní průzkum s tátou',
+  beats:[[0,'Měřili jsme s tátou korozní průzkum na mostě.'],[3,'Tloušťkoměrem?'],[0,'Já tloušťkoměrem. Táta ťuká do ocele klíčem a poslouchá.'],[7,'A co naměřil?']],
+  pointa:[0,'Já 4 milimetry, táta „zní to zdravě“. Do protokolu jsme napsali průměr.'],
+  fact:'Kiri měřil s tátou korozi na mostě. Kiri naměřil 4 mm, táta podle zvuku „zní to zdravě“. Do protokolu napsali průměr.',
+  part:'Kiri měřil nějaký most.', ra:'A most stojí?', rb:'Táta má pravdu, ten most zní zdravě.'},
+ {id:'h-tata-auto', o:0, t:'Táta a Californie',
+  beats:[[0,'Táta jel se mnou na měření v Californii.'],[2,'A?'],[0,'Celou cestu mi radil, jak řadit. Californie je automat.'],[4,'A co ty?']],
+  pointa:[0,'Na místě vytáhl svoje měřidlo z roku 1987. Bylo přesnější než moje.'],
+  fact:'Kiriho táta mu celou cestu radil, jak řadit v automatu, a pak vytáhl měřidlo z roku 1987, které bylo přesnější než Kiriho.',
+  part:'Kiri zase pracoval s tátou.'},
+ {id:'h-operacni', o:6, t:'Operační čtvrtek',
+  beats:[[6,'Já dneska dám maximálně pět piv.'],[4,'Proč jako?'],[6,'Ve čtvrtek mám operační den. V sedm ráno šedý zákal.'],[3,'A šesté pivo?']],
+  pointa:[6,'Šesté pivo by vidělo pacienta dvakrát. A operoval by se mu i ten zdravý.'],
+  fact:'Kouban si dává max. pět piv, protože ve čtvrtek ráno operuje. Po šestém by viděl pacienta dvakrát.',
+  part:'Kouban zítra operuje.', ra:'A kolik máš teď?', rb:'Minule jsi řekl pět a bylo jich osm.'}
+);
+T.push(
+ {id:'tm-utery', o:3, t:'Co takhle úterý?', lines:[[3,'Co to přesunout na úterý?'],[5,'V úterý mám volejbal.'],[2,'A ve středu ráno bysme byli na nic místo ve čtvrtek. To je stejné.']],
+  A:{say:'Středa je tradice. Neměnit.', re:[1,'Souhlas. Zapisuju do zápisu.']},
+  B:{say:'Byrťáku, ty bys auditoval i kalendář.', win:[0,'Hahaha!'], lose:[3,'O rundu, že úterý by vyšlo levněji.'], hurt:[3,'Kalendář má taky chyby.']},
+  fact:'Byrťák navrhl úterý. Zamítnuto, protože pak by byli na nic ve středu ráno. Středa zůstává.', part:'Zase se řešil termín.'},
+ {id:'ko-pet', o:6, t:'Pět piv a dost', lines:[[6,'Pět piv a jdu. Zítra operuju.'],[4,'Pět je dieta.'],[6,'Pro oko pacienta je to pořád hodně.']],
+  A:{say:'Respekt. Zdraví pacientů.', re:[6,'Díky. Ty máš ostatně taky zákal. Na pivo.']},
+  B:{say:'Kouban, minule jsi říkal pět a odcházel jsi po zavíračce.', win:[7,'Hahaha, to je pravda!'], lose:[6,'O rundu, že dneska fakt odejdu v deset.'], hurt:[6,'To byl výjimečný stav.']},
+  fact:'Kouban prohlásil, že dá jen pět piv, protože ve čtvrtek operuje. Minule to taky říkal.', part:'Kouban si hlídal počet piv.'}
+);
+CHATTER2[0].push('Táta zase měřil po svém.','Ten most zní zdravě, prý.');
+CHATTER2[6].push('Kolikáté to mám? Zítra operuju.','Pátý. Poslední. Asi.');
+CHATTER2[7].push('Tchyně se pořád ptá, co je terapie.');
+CHATTER2[5].push('Na sklep už nikdy. Teda… v létě.');
+CHATTER_ALL.push('Ve čtvrtek ráno budeme zase na nic.','Kdo jede letos na sklep?','Středa zůstává, to je jasné.');
 
 // ---------- tuning ----------
 const TEST = /rychle/.test(location.hash);
@@ -1153,6 +1207,7 @@ function nextEvent(delay){ const tok=++S.evTok; S.waiting=true; after(delay,()=>
   if(!S.spillDone && S.minute>=S.spillAt && !S.toilet) return folcekSpill();
   if(S.minute>=S.nextCheers){ cheers(); S.nextCheers=S.minute+38+Math.floor(Math.random()*25); return nextEvent(4500); }
   if(Math.random()<0.35){ const w=npc(); bubble(w,Math.random()<0.55?pick(CHATTER2[w]||[CHATTER[w]]):pick(CHATTER_ALL),2400); }
+  if(maybeSurprise()) return;
   S.evN++; const st=(S.evN===1||Math.random()<0.4)?(startStory()||startDebate()):(startDebate()||startStory());
   if(!st) nextEvent(6000);
 }); }
@@ -1325,6 +1380,7 @@ cv.addEventListener('pointerdown',e=>{
       if(Math.abs(x-(sx+5))<=8&&Math.abs(y-(sy+7))<=9){ s.hit=now; MG.hits++; S.shots++; S.alcohol+=2; S.drunk+=0.5;
         const c=$('mgc'); if(c) c.textContent=MG.hits+' / '+MG.total; break; } }
     return; }
+  if(surpTap(x,y,e)) return;
   const w=hitWhat(x,y); if(w==='door') goWC(); else if(w==='me'){ cv.setPointerCapture(e.pointerId); startHold(); } else if(w&&w[0]==='p') askFriend(+w.slice(1));
 });
 cv.addEventListener('pointerup',e=>{ if(MG&&MG.kind==='darts'&&MG.aiming){ MG.aiming=false; throwDart(performance.now()); return; } stopHold(); });
@@ -1577,7 +1633,7 @@ const ASK_Q={0:['Kiri, co Californie?','Kiri, co jsi zase koupil?'],1:['Filipe, 
   3:['Byrťáku, co audit?','Byrťáku, kam jedeš lyžovat?'],4:['Folcku, co hasičárna?','Folcku, kdy hrajete?'],5:['Filipe, co soud?','Filipe, nějaký případ?'],
   6:['Koubane, co oči?','Koubane, kolik jsi naběhal?'],7:['Nexo, kopalo se?','Nexo, co Indové?']};
 function askFriend(i){
-  const idle=S.waiting&&!S.deb&&!S.opts&&!ui.opts.classList.contains('on')&&!MG&&!S.toilet;
+  const idle=S.waiting&&!SURP&&!S.deb&&!S.opts&&!ui.opts.classList.contains('on')&&!MG&&!S.toilet;
   if(!idle){ bubble(i,pick(['Počkej, teď ne.','Psst, poslouchám.','Až potom.','Moment.']),1500); return; }
   const last=S.askedBy[i]==null?-999:S.askedBy[i]; S.askedBy[i]=S.minute;
   bubble(S.player,pick(ASK_Q[i]),2000);
@@ -1687,6 +1743,7 @@ function draw(now){
           R(litg,x-5,y,4,1,'#fff'); R(litg,x+2,y,4,1,'#fff'); R(litg,x,y-5,1,4,'#fff'); R(litg,x,y+2,1,4,'#fff'); R(litg,x,y,1,1,'#ff3030'); } } }
   }
   const wob=0;
+  if(S.phase==='play') drawSurprise(litg,now);
   if(CONF.length) drawConfetti(litg);
   ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H); ctx.drawImage(LIT,wob,0);
 }
@@ -1712,8 +1769,95 @@ function fit(){
   document.documentElement.style.setProperty('--u',(h/100)+'px');
 }
 addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,250)); if(window.visualViewport) visualViewport.addEventListener('resize',fit); fit();
-if(TEST) window.__hra={cheers,orderSoda,finish,S,C,WS,get MG(){return MG;},queue,choose,startHold,stopHold,goWC,askFriend,get HOME(){return HOME;}};
+if(TEST) window.__hra={cheers,orderSoda,finish,S,C,WS,get MG(){return MG;},queue,choose,startHold,stopHold,goWC,askFriend,get HOME(){return HOME;},get SURP(){return SURP;},surpTap};
 requestAnimationFrame(loop);
+// ---------- v10: překvapení v hluchých chvílích ----------
+let SURP=null; const SURP_USED=new Set(); const SURP_T=/prekvapeni/.test(location.hash); let lastSurp=SURP_T?-999:0;
+const SURP_KINDS=['moucha','tma','pes','foto'];
+function maybeSurprise(){
+  if(S.evN<2||S.minute-lastSurp<(SURP_T?3:32)||S.toilet||Math.random()>(SURP_T?1:0.45)) return false;
+  const free=SURP_KINDS.filter(k=>!SURP_USED.has(k)); if(!free.length) return false;
+  const k=pick(free); SURP_USED.add(k); lastSurp=S.minute; S.evTok++; S.waiting=false;
+  ({moucha:surpFly,tma:surpDark,pes:surpDog,foto:surpPhoto})[k](); return true;
+}
+function surpDone(entry,delay=2500){ SURP=null; if(entry) S.entries.push(entry); refresh(); nextEvent(delay); }
+// moucha letí do tvého piva
+function surpFly(){
+  const tx=SEAT_X(S.player)+25, ty=SEAT_Y+24;
+  SURP={kind:'moucha',t0:GT,dur:7000,x:-5,y:40,tx,ty,dead:0};
+  toast('Bzzzz… Moucha! Ťukni na ni, než ti spadne do piva.',3000);
+  after(800,()=>bubble(npc(),pick(['Moucha! V prosinci?','To je ta samá jako minulou středu.','Ta letí na tvoje pivo!']),2200));
+  after(7000,()=>{ if(!SURP||SURP.kind!=='moucha'||SURP.dead) return;
+    C[S.player].beer=0; C[S.player].sip=null; stopHold(); order(S.player);
+    think('Moucha v pivu. Utopila se šťastná.'); bubble(npc(),'Hahaha, dej jí rundu!',2200);
+    surpDone({kind:'gag',t:'Moucha v pivu',fact:'Do mého piva spadla moucha. Utopila se šťastná a servírka nesla nové.',out:'ok',pts:0}); });
+}
+function flyPos(now){ const s=SURP, k=Math.min(1,(GT-s.t0)/s.dur);
+  return [s.x+(s.tx-s.x)*k+Math.sin(now/170)*14*(1-k)+Math.sin(now/53)*3, s.y+(s.ty-s.y)*k+Math.cos(now/230)*12*(1-k)+Math.cos(now/61)*3]; }
+// výpadek proudu
+function surpDark(){
+  SURP={kind:'tma',t0:GT,dur:9000,torch:null,lit:false};
+  toast('Cvak. Výpadek proudu! Ťukni a posviť si mobilem.',3200);
+  after(600,()=>bubble(npc(),pick(['Kdo nezaplatil elektřinu?','Nexo, to je ta tvoje chytrá domácnost?','Nikdo se nehýbe, mám v ruce pivo!']),2400));
+  after(3500,()=>bubble(5,'Podle zákona je teď všechno pivo na stole bez majitele.',2600));
+  after(6200,()=>bubble(1,'Na radnici to máme taky. Každý úterý.',2400));
+  after(9000,()=>{ const v=npc([S.player]); C[v].beer=0; order(v);
+    toast('Světla jsou zpátky!',2000); bubble(v,'Kdo mi vypil pivo?!',2400);
+    after(2200,()=>bubble(npc([v]),'Byla tma. Nikdo nic neviděl.',2400));
+    surpDone({kind:'gag',t:'Výpadek proudu',fact:'Vypadl proud. Když se rozsvítilo, '+NAMES[v]+' neměl pivo a nikdo nic neviděl.'+(SURP&&SURP.lit?' Já svítil mobilem.':''),out:'ok',pts:SURP&&SURP.lit?2:1},4200); });
+}
+// hospodský pes
+function surpDog(){
+  SURP={kind:'pes',t0:GT,dur:9000,petted:0,hearts:[]};
+  toast('Pod stolem běží hospodský pes Ferda. Pohlaď ho!',3000);
+  after(1200,()=>bubble(npc(),pick(['Ferdo! Pojď sem!','Ten pes tu pije víc než my.','Ferda je jediný, kdo tu chodí častěji než my.']),2400));
+  after(9000,()=>{ const p=SURP&&SURP.petted; if(p) bubble(npc(),'Ferda tě má rád. Asi tím pivem.',2200);
+    surpDone({kind:'gag',t:'Hospodský pes',fact:p?'Pohladil jsem hospodského psa Ferdu '+p+'×. Ferda pak usnul Folckovi na botě.':'Pod stolem proběhl hospodský pes Ferda a nikdo si ho nevšiml. Kromě Folckova chleba.',out:p?'win':'ok',pts:p?Math.min(3,p):0}); });
+}
+const dogX=()=>{ const k=(GT-SURP.t0)/SURP.dur; return -20+(W+40)*k; };
+// společná fotka
+function surpPhoto(){
+  SURP={kind:'foto',t0:GT,dur:6200,ok:null,flash:0};
+  bubble(npc(),'Hoši, fotka do skupiny! Všichni se usmívat!',2600);
+  toast('Ťukni na sebe přesně při „sýr!“',3000);
+  after(2200,()=>bubble(0,'Tři…',800)); after(3000,()=>bubble(0,'Dva…',800)); after(3800,()=>bubble(0,'Jedna…',800));
+  after(4600,()=>{ bubble(0,'SÝR!',900); SURP.okFrom=GT-250; SURP.okTo=GT+650; });
+  after(5250,()=>{ SURP.flash=GT; });
+  after(6800,()=>{ const ok=SURP.ok===true;
+    toast(ok?'Fotka je ve skupině. Vypadáš skvěle!':SURP.ok===false?'Fotka je ve skupině. Ty máš zavřené oči. Zase.':'Fotka je ve skupině. Ty se díváš do piva.',3000);
+    after(1800,()=>bubble(npc(),ok?'Tahle půjde na zeď v hospodě.':'Tohle už nikdo nesmaže.',2400));
+    surpDone({kind:'gag',t:'Fotka do skupiny',fact:ok?'Udělali jsme společnou fotku do skupiny Beach rovniny středa. Povedla se.':'Udělali jsme společnou fotku do skupiny. Já mám zavřené oči, jako vždycky.',out:ok?'win':'ok',pts:ok?2:0},4000); });
+}
+function surpTap(x,y,e){
+  if(!SURP) return false; const now=performance.now();
+  if(SURP.kind==='moucha'&&!SURP.dead){ const [fx,fy]=flyPos(now); if(Math.hypot(x-fx,y-fy)<=(TOUCH?13:9)){ SURP.dead=GT; confetti(fx,fy);
+      toast(pick(['Plesk! Moucha zlikvidována.','Trefa! Pivo zachráněno.','Reflexy jak Folcek u bubnů.']),2200);
+      after(900,()=>bubble(npc(),pick(['Tos ji dal!','Ani Kouban by ji neviděl a tys ji trefil.','Muška jenom zlatá.']),2200));
+      after(1600,()=>surpDone({kind:'gag',t:'Moucha',fact:'Nad stolem lítala moucha mířící do mého piva. Zabil jsem ji jednou ranou.',out:'win',pts:2})); return true; } return false; }
+  if(SURP.kind==='tma'){ SURP.torch={x,y,t:GT}; if(!SURP.lit){ SURP.lit=true; bubble(npc(),'Konečně někdo se svítilnou!',2000); } return true; }
+  if(SURP.kind==='pes'){ const dx=dogX(); if(Math.abs(x-(dx+8))<=14&&y>=108){ SURP.petted++; SURP.hearts.push({x:dx+8,y:116,t:GT}); return true; } return false; }
+  if(SURP.kind==='foto'&&SURP.okFrom!=null&&SURP.ok==null){ const px=SEAT_X(S.player); if(x>=px&&x<px+32&&y>=SEAT_Y-6&&y<SEAT_Y+32){ SURP.ok=GT>=SURP.okFrom&&GT<=SURP.okTo; return true; } }
+  if(SURP.kind==='foto'&&SURP.okFrom==null){ const px=SEAT_X(S.player); if(x>=px&&x<px+32){ SURP.ok=false; return true; } }
+  return false;
+}
+function drawSurprise(g,now){
+  const s=SURP; if(!s) return;
+  if(s.kind==='moucha'){ if(s.dead) return; const [x,y]=flyPos(now).map(Math.round); const w=Math.floor(now/40)%2;
+    R(g,x-2,y-1,5,3,'#111'); R(g,x+3,y-1,1,2,'#6a1010'); R(g,x-3-w,y-3-w,3,2,'rgba(220,230,255,.85)'); R(g,x+1+w,y-3-w,3,2,'rgba(220,230,255,.85)'); }
+  if(s.kind==='tma'){ const k=Math.min(1,(GT-s.t0)/250), end=Math.max(0,(GT-s.t0-8700)/300), a=0.9*k*(1-Math.min(1,end));
+    g.save(); g.fillStyle=`rgba(2,2,6,${a})`; g.beginPath(); g.rect(0,0,W,H);
+    if(s.torch&&GT-s.torch.t<2500){ g.arc(s.torch.x,s.torch.y,26,0,Math.PI*2,true); }
+    g.fill('evenodd'); g.restore();
+    if(s.torch&&GT-s.torch.t<2500){ g.fillStyle='rgba(255,250,220,.10)'; g.beginPath(); g.arc(s.torch.x,s.torch.y,26,0,Math.PI*2); g.fill(); } }
+  if(s.kind==='pes'){ const x=Math.round(dogX()), y=118, st=Math.floor(now/140)%2;
+    const B='#7a4a22', D='#4a2a12';
+    R(g,x+2,y+3,12,5,B); R(g,x+13,y,5,5,B); R(g,x+17,y+2,2,2,D); R(g,x+14,y+1,1,1,'#000'); R(g,x+13,y-1,2,2,D);
+    R(g,x,y+2+(st?0:-1),3,1,B); R(g,x+3,y+8,2,3-(st?1:0),D); R(g,x+11,y+8,2,2+(st?1:0),D); R(g,x+6,y+8,2,2+(st?0:1),D);
+    for(const h of s.hearts){ const k=(GT-h.t)/1500; if(k>1) continue; const hx=Math.round(h.x+Math.sin(k*9)*2), hy=Math.round(h.y-k*22);
+      R(g,hx-2,hy,2,2,'#ff5a7a'); R(g,hx+1,hy,2,2,'#ff5a7a'); R(g,hx-2,hy+1,5,2,'#ff5a7a'); R(g,hx-1,hy+3,3,1,'#ff5a7a'); R(g,hx,hy+4,1,1,'#ff5a7a'); } }
+  if(s.kind==='foto'&&s.flash){ const k=(GT-s.flash)/1400; if(k<1){ g.fillStyle=`rgba(255,255,255,${Math.max(0,1-k*1.6)})`; g.fillRect(0,0,W,H);
+      g.strokeStyle='#f4f0e8'; g.lineWidth=4; g.strokeRect(10,8,W-20,H-26); } }
+}
 // ---------- v9: animované intro ----------
 (function film(){
   if(TEST||/hrac=/.test(location.hash)) return;
