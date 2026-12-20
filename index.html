@@ -972,11 +972,12 @@ CHATTER_ALL.push('Ve čtvrtek ráno budeme zase na nic.','Kdo jede letos na skle
 const TEST = /rychle/.test(location.hash);
 const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const SPD = TEST ? (+((location.hash.match(/rychle(\d+)/)||[])[1])||10) : 1;
-const MIN_MS = 830;                      // one in-game minute (19:00-01:00 ≈ 5 min)
+const MIN_MS = 1100;                     // one in-game minute (19:00-01:00 ≈ 6,5 min)
+const READ = 1.5;                        // v12: everything said at the table runs 1.5× slower, so it can be read
 const TOILET_MIN = 5;
 const QUENCH = 70, ALC = 10, FLUID = 34; // per whole beer
 const GULP = 0.32;                       // beers per second while holding
-const OPT_MS = 7000;                     // time to pick a reply
+const OPT_MS = 11000;                     // time to pick a reply
 const NAMES = CH.map(c=>c.name);
 
 // ---------- state ----------
@@ -1000,7 +1001,8 @@ const C = CH.map(()=>({beer:1, sip:null, nextSip:2000+Math.random()*9000, pendin
 const queue=[], TL=[];
 const WS={x:-24, mode:'away', carry:[], t:0, cool:0}, WY=99, WSPD=46;
 let MG=null;
-const after=(ms,fn)=>TL.push({at:GT+ms,fn});
+const after=(ms,fn)=>TL.push({at:GT+ms*READ,fn});
+const afterRaw=(ms,fn)=>TL.push({at:GT+ms,fn});
 
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
@@ -1016,6 +1018,7 @@ const seatOf=(who,owner)=>{ if(who!==S.player) return who; for(let k=1;k<NCH;k++
 let toastTimer=0;
 function toast(msg,ms=2600){ ui.toast.textContent=msg; ui.toast.style.opacity=1; clearTimeout(toastTimer); toastTimer=setTimeout(()=>ui.toast.style.opacity=0,ms); }
 function bubble(i,text,ms=2800,cls=''){
+  ms=Math.max(ms*READ,1800+String(text).length*70);
   ui.bubbles.querySelectorAll(cls==='think'?'.bubble.think':'.bubble:not(.think)').forEach(b=>b.remove());
   const d=document.createElement('div'); d.className='bubble '+cls+(i===S.player&&!cls?' me':'');
   d.style.left=((SEAT_X(i)+16)/W*100)+'%';
@@ -1034,7 +1037,7 @@ function slur(text,d=S.drunk){
 function drink(amt){ S.thirst=Math.max(0,S.thirst-amt*QUENCH); S.alcohol+=amt*ALC; S.fluid+=amt*FLUID; S.beers+=amt; }
 function startSip(i,amt,dur=1400,refill=false){
   const c=C[i]; amt=Math.min(amt,c.beer); c.sip={t0:GT,dur,from:c.beer,to:c.beer-amt,refill}; c.beer-=amt;
-  if(i===S.player) drink(amt);
+  if(i===S.player) drink(amt); else c.bl=(c.bl||0)+amt*FLUID;
 }
 function order(i){ queue.push(i); C[i].pending++; }
 function deliver(i){
@@ -1071,6 +1074,7 @@ function stopHold(){
 function goWC(){
   if(S.toilet||S.phase!=='play'||S.paused) return; stopHold();
   S.toilet=TOILET_MIN; C[S.player].away=true; C[S.player].sip=null;
+  if(Math.random()<0.5) bubble(npc(),pick(['Kam jdeš? Jo aha.','Zase?','Pivo ti pohlídám. Asi.','Neutíkej, bude pointa!']),2000);
 }
 
 // ---------- debates ----------
@@ -1199,7 +1203,9 @@ function chooseStory(k,txt,o){
 function endDebate(D){ if(S.deb===D) S.deb=null; nextEvent(4500+Math.random()*4000); }
 
 // ---------- event director ----------
-function nextEvent(delay){ const tok=++S.evTok; S.waiting=true; after(delay,()=>{ if(S.phase!=='play'||tok!==S.evTok) return; S.waiting=false;
+function nextEvent(delay){ const tok=++S.evTok; S.waiting=true; after(delay,()=>{ if(S.phase!=='play'||tok!==S.evTok) return;
+  if(C.some(c=>c.wc)) return nextEvent(1000);   // a friend is on the toilet, wait for him
+  S.waiting=false;
   if(S.smsN<S.smsAt.length && S.minute>=S.smsAt[S.smsN] && !S.toilet) return partnerSms();
   if(!S.bdayDone && S.minute>=S.bdayAt && !S.toilet) return birthday();
   if(!S.dartsDone && S.minute>=S.dartsAt && !S.toilet) return offerDarts();
@@ -1261,7 +1267,7 @@ function folcekSpill(){
       after(3000,()=>bubble(npc([f]),'Folcku, ty bubnuj radši doma.',2400));
       after(5800,()=>{ S.entries.push({kind:'gag',t:'Zachráněný půllitr',fact:'Folcek bubnoval do stolu a málem rozlil, ale chytil jsem mu půllitr v letu. Stůl tleskal.',out:'win',pts:3}); nextEvent(2500); }); });
     ui.opts.appendChild(b); ui.opts.classList.add('on'); S.caught=false;
-    after(TEST?900:1600,()=>{ if(S.caught===true) return; S.caught='late'; ui.opts.classList.remove('on'); spillNow(f); }); return; }
+    afterRaw(TEST?900:1600,()=>{ if(S.caught===true) return; S.caught='late'; ui.opts.classList.remove('on'); spillNow(f); }); return; }
   spillNow(f,1900);
 }
 function spillNow(f,d=400){
@@ -1435,6 +1441,7 @@ function npcTick(){
     if(!c.sip&&GT>=c.nextSip&&c.beer>0.02&&!talking){ startSip(i,0.1+Math.random()*0.07); c.nextSip=GT+5500+Math.random()*8000; }
     if(c.beer<0.08&&!c.pending&&!c.sip) order(i);
   });
+  npcWC();
   const pc=C[S.player]; if(pc.sip&&GT>=pc.sip.t0+pc.sip.dur){ if(pc.sip.refill) pc.beer=1; pc.sip=null; }
 }
 function refresh(){
@@ -1529,7 +1536,7 @@ function homeStep(now){
   H.i++; if(H.i>=H.seq.length){ H.done=true; return showSummary(); }
   const [who,txt]=H.seq[H.i]; const d=document.createElement('div'); d.className='bubble home '+(who==='me'?'me':'them');
   d.style.left=(who==='me'?(112+HX)/W*100:(211+HX)/W*100)+'%'; d.textContent=txt; ui.bubbles.innerHTML=''; ui.bubbles.appendChild(d);
-  H.talk=who; H.next=now+1400+txt.length*45;
+  H.talk=who; H.next=now+2200+txt.length*80;
 }
 function absurdSummary(){
   const H=HOME, d=S.minute-(18*60+55), dur=Math.floor(d/60)+' h '+(d%60)+' min';
@@ -1651,7 +1658,7 @@ const LIT=document.createElement('canvas'); LIT.width=W; LIT.height=H; const lit
 function drawDoor(g){
   const o=DOOR_X-218;
   R(g,o+218,29,20,68,'#2a180c');
-  if(S.toilet){ R(g,o+220,31,16,66,'#0e0a08'); R(g,o+234,31,2,66,'#7a4c26'); R(g,o+222,60,8,1,'#2a2a30'); }
+  if(S.toilet||C.some(c=>c.wc&&c.away)){ R(g,o+220,31,16,66,'#0e0a08'); R(g,o+234,31,2,66,'#7a4c26'); R(g,o+222,60,8,1,'#2a2a30'); }
   else { R(g,o+220,31,16,66,'#7a4c26'); R(g,o+220,31,16,1,'#9a6634'); for(const x of [224,228,232]) R(g,o+x,32,1,64,'#6a4020'); R(g,o+221,62,2,2,'#e0c870'); }
   R(g,o+220,19,16,9,'#2a180c'); R(g,o+221,20,14,7,'#ece4cc');
   const WCB=['X...X.XX','X...XX..','X.X.XX..','X.X.XX..','.X.X..XX'];
@@ -1960,6 +1967,29 @@ function drawSurprise(g,now){
     addEventListener('pointerup',go,true);
   }
 })();
+// ---------- v12: friends go to the toilet too ----------
+const WC_GO={0:['No nic, musím jít chcát.','Jdu se mrknout na Californii. A čůrat.'],1:['Vyhlašuju přestávku jako na zastupitelstvu. Jdu chcát.','Jdu se potopit. Na záchod.'],
+  2:['Jdu chcát. Jako zdravotník doporučuju nezadržovat.','Pohlídejte mi pivo, hned jsem zpátky.'],3:['Jdu provést inventuru. Na záchod.','No nic, musím jít chcát.'],
+  4:['Jdu hasit.','No nic, musím jít chcát. Hasič musí být připravený.'],5:['Vyhlašuju procesní přestávku. Jdu chcát.','Odcházím na krátkou poradu s mísou.'],
+  6:['Jdu si odběhnout. Doslova, já teď všude běhám.','No nic, musím jít chcát.'],7:['Jdu na záchod. Ten mi aspoň nikdo nemusí kolaudovat.','No nic, musím jít chcát. Nahrává se update.']};
+const WC_ALL=['No nic, musím jít chcát.','Pivo se jenom půjčuje. Jdu ho vrátit.','Kdo mi pohlídá pivo?','Musím jít, nebo to bude ostuda.'];
+const WC_SEE=['Zase?','Slabý měchýř!','Ať tam neusneš!','Pivo ti pohlídám. Asi.','Běž, běž, ať to stihneš.'];
+const WC_BACK={6:['Osobní rekord ve sprintu na záchod.'],7:['Záchod je zkolaudovaný. Ověřeno.'],2:['Všechno v pořádku, mám to i odborně zkontrolované.']};
+const WC_BACK_ALL=['Tak co jsem zmeškal?','Úleva.','Ty jo, tam je fronta.','Už jsem zpátky. O čem je řeč?'];
+C.forEach(c=>{ c.bl=Math.random()*40; c.blMax=85+Math.random()*35; c.wcN=0; c.wc=false; });
+S.lastNpcWC=0;
+function npcWC(){
+  if(S.phase!=='play'||S.paused||!S.waiting||S.deb||MG||C.some(c=>c.wc)) return;
+  if(GT-S.lastNpcWC<(TEST?3000:15000)) return;
+  const cand=C.map((c,i)=>i).filter(i=>i!==S.player&&C[i].bl>=C[i].blMax&&!C[i].sip);
+  if(!cand.length) return;
+  const i=pick(cand), c=C[i]; c.wc=true; c.wcN++; S.lastNpcWC=GT;
+  bubble(i,c.wcN>=3?'Už zase. Neříkejte nic.':(Math.random()<0.6?pick(WC_GO[i]||WC_ALL):pick(WC_ALL)),2600);
+  after(1500,()=>{ c.away=true; c.sip=null; });
+  if(Math.random()<0.55) after(2600,()=>bubble(npc([i]),c.wcN>=3?'Už potřetí! Měl by ses nechat vyšetřit.':pick(WC_SEE),2200));
+  after(1500+(TEST?600:2800)+MIN_MS*3/READ,()=>{ c.away=false; c.wc=false; c.bl=0; c.blMax=85+Math.random()*35;
+    if(S.phase==='play') bubble(i,pick((WC_BACK[i]||[]).concat(WC_BACK_ALL)),2200); });
+}
 })();
 
 </script>
